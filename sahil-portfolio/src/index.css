@@ -876,7 +876,8 @@ body {
 .cta-section {
   min-height: 100svh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   background: var(--ink);
   color: var(--bg);
   border-radius: 22px 22px 0 0;
