@@ -42,20 +42,30 @@ export default function SelectedWork({ onOpenProject }) {
           Selected Work
         </motion.p>
 
-        <h2 className="section-heading">
-          {headingLines.map((line, i) => (
+        <motion.h2
+          className="section-heading"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0 }}
+          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+        >
+          {headingLines.map((line) => (
             <span className="line-mask" key={line}>
               <motion.span
-                initial={{ y: '110%', opacity: 0 }}
-                whileInView={{ y: '0%', opacity: 1 }}
-                viewport={{ once: true, amount: 0 }}
-                transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                variants={{
+                  hidden: { y: '110%', opacity: 0 },
+                  visible: {
+                    y: '0%',
+                    opacity: 1,
+                    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
+                  },
+                }}
               >
                 {line}
               </motion.span>
             </span>
           ))}
-        </h2>
+        </motion.h2>
       </div>
 
       <div className="work-grid">
