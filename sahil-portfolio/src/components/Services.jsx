@@ -34,7 +34,7 @@ export default function Services() {
             data-cursor="button"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
+            viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
             transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="service-number">{service.n}</span>

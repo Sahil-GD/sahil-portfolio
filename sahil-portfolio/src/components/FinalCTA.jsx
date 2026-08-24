@@ -44,7 +44,7 @@ export default function FinalCTA() {
               <motion.span
                 initial={{ y: '115%', opacity: 0 }}
                 whileInView={{ y: '0%', opacity: 1 }}
-                viewport={{ once: true, amount: 0.5 }}
+                viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.9, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
                 {line}

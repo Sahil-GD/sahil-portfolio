@@ -48,7 +48,7 @@ export default function SelectedWork({ onOpenProject }) {
               <motion.span
                 initial={{ y: '110%', opacity: 0 }}
                 whileInView={{ y: '0%', opacity: 1 }}
-                viewport={{ once: true, amount: 0.6 }}
+                viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
                 {line}

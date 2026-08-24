@@ -37,7 +37,7 @@ export default function Process() {
               <motion.span
                 initial={{ y: '110%', opacity: 0 }}
                 whileInView={{ y: '0%', opacity: 1 }}
-                viewport={{ once: true, amount: 0.6 }}
+                viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
                 transition={{ duration: 0.85, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
                 {line}
@@ -58,7 +58,7 @@ export default function Process() {
             key={step.n}
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
+            viewport={{ once: true, amount: 0.15, margin: "0px 0px -80px 0px" }}
             transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="process-number">{step.n}</span>
