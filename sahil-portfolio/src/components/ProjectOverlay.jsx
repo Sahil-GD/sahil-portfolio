@@ -56,6 +56,9 @@ export default function ProjectOverlay({ project, onClose }) {
           <div>
             <span className="overlay-category">{project.category}</span>
             <h2 className="overlay-title">{project.name}</h2>
+            {project.description && (
+              <p className="overlay-description">{project.description}</p>
+            )}
           </div>
           <button
             type="button"

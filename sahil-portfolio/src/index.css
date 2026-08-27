@@ -480,13 +480,30 @@ body {
 
 /* Namaste Cafe — true portrait proportions, anchors the bottom-right
    and overlaps the piece above so the two read as one composed
-   cluster instead of floating separately. More pieces join this
-   composition as the rebuild continues. */
+   cluster instead of floating separately. */
 .collage-b {
   width: 44%;
   bottom: 0;
   right: 0;
   z-index: 3;
+}
+
+/* Nordvale Magnesium — small accent tucked behind, filling the empty
+   top-right corner the main pair leaves open. */
+.collage-c {
+  width: 26%;
+  top: 6%;
+  right: 2%;
+  z-index: 1;
+}
+
+/* Streetwear Drop Campaign — small accent tucked behind, filling the
+   empty bottom-left corner. */
+.collage-d {
+  width: 22%;
+  bottom: 4%;
+  left: -4%;
+  z-index: 1;
 }
 
 .scroll-cue {
@@ -671,6 +688,14 @@ body {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   line-height: 1;
+}
+
+.overlay-description {
+  max-width: 34rem;
+  margin-top: 0.9rem;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(17, 17, 17, 0.7);
 }
 
 .overlay-close {

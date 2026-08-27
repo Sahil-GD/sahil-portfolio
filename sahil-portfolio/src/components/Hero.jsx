@@ -21,16 +21,17 @@ const lineVariants = {
   }),
 }
 
-// Curated from what's currently real (portfolio is mid-rebuild — see
-// projects.js). Each slot's aspect-ratio matches its image's true
-// proportions exactly, so the collage layers real work with zero
-// forced cropping. Nordvale Magnesium and Streetwear Drop Campaign
-// will join this composition once their files land.
+// All 4 real projects, one per industry (brand identity, food,
+// fashion product, e-commerce). Each slot's aspect-ratio matches its
+// image's true proportions exactly, so the collage layers real work
+// with zero forced cropping.
 const find = (slug) => projects.find((p) => p.slug === slug)
 
 const collage = [
   { project: find('vato-shop'), className: 'collage-a', depth: 16 },
   { project: find('namaste-cafe'), className: 'collage-b', depth: 28 },
+  { project: find('nordvale-magnesium'), className: 'collage-c', depth: 10 },
+  { project: find('streetwear-drop'), className: 'collage-d', depth: 22 },
 ]
 
 function ParallaxImage({ item, mx, my }) {
