@@ -85,11 +85,12 @@ export default function Hero() {
       <div className="hero-grid">
         <div className="hero-text">
           <motion.p
-            className="eyebrow"
+            className="eyebrow hero-eyebrow"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15 }}
           >
+            <span className="eyebrow-mark" aria-hidden="true" />
             Portfolio — Kathmandu, Nepal
           </motion.p>
 

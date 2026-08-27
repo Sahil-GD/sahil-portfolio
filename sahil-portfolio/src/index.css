@@ -95,6 +95,21 @@ body {
   margin-bottom: 0.9rem;
 }
 
+/* Hero-only: one small static accent mark, the site's sole
+   non-hover use of the orange beyond the existing subtitle span. */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.eyebrow-mark {
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
 .section-heading {
   font-family: var(--font-display);
   font-weight: 600;
@@ -413,12 +428,11 @@ body {
   font-weight: 500;
   font-size: clamp(1.1rem, 1.9vw, 1.5rem);
   letter-spacing: 0.01em;
-  text-transform: uppercase;
   color: var(--navy);
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
-  margin-bottom: 1.6rem;
+  margin-bottom: 2.2rem;
 }
 
 .hero-subtitle span {
@@ -429,7 +443,7 @@ body {
   max-width: 30rem;
   font-size: 1.05rem;
   color: rgba(17, 17, 17, 0.72);
-  margin-bottom: 2.6rem;
+  margin-bottom: 2rem;
 }
 
 .hero-actions {
@@ -448,7 +462,6 @@ body {
   position: absolute;
   overflow: hidden;
   border-radius: 2px;
-  box-shadow: 0 30px 60px -20px rgba(17, 17, 17, 0.35);
 }
 
 .collage-item img {
@@ -466,10 +479,12 @@ body {
   z-index: 2;
 }
 
-/* Vato Shop — true 1:1 identity board. */
+/* Vato Shop — true 1:1 identity board. Overlaps the banner above
+   instead of floating in its own gap, so the two read as one
+   composed cluster rather than separate cards. */
 .collage-b {
   width: 44%;
-  bottom: 0;
+  top: 26%;
   left: 0;
   z-index: 3;
 }
