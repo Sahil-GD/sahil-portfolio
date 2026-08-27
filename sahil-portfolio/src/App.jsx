@@ -2,11 +2,13 @@ import { useState } from 'react'
 import { AnimatePresence } from 'motion/react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
+import Statement from './components/Statement'
 import SelectedWork from './components/SelectedWork'
 import ProjectOverlay from './components/ProjectOverlay'
+import Process from './components/Process'
+import Playground from './components/Playground'
 import About from './components/About'
 import Services from './components/Services'
-import Process from './components/Process'
 import FinalCTA from './components/FinalCTA'
 import CustomCursor from './components/CustomCursor'
 import { useLenis } from './lib/useLenis'
@@ -21,10 +23,12 @@ function App() {
       <Navbar />
       <main>
         <Hero />
+        <Statement />
         <SelectedWork onOpenProject={setActiveProject} />
+        <Process />
+        <Playground />
         <About />
         <Services />
-        <Process />
         <FinalCTA />
       </main>
 

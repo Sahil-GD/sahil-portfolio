@@ -6,10 +6,10 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 import { projects } from '../data/projects'
 import { scrollToSection } from '../lib/lenis'
-import { useIsDesktop } from '../lib/useMediaQuery'
+import { useIsDesktop, usePrefersReducedMotion } from '../lib/useMediaQuery'
 
 const lineVariants = {
   hidden: { y: '115%', opacity: 0, filter: 'blur(14px)' },
@@ -27,26 +27,46 @@ const lineVariants = {
 // with zero forced cropping.
 const find = (slug) => projects.find((p) => p.slug === slug)
 
+// depth keeps mouse-parallax movement within ~6-8px (spec: max X ~8px,
+// max Y ~6px). rotate is each photo's own quiet, permanent tilt, like
+// prints laid on a desk — the static composition has to look right
+// before any interaction happens. Staggered delay + a springy overshoot
+// is where the "personality" lives, instead of a literal character.
 const collage = [
-  { project: find('vato-shop'), className: 'collage-a', depth: 16 },
-  { project: find('namaste-cafe'), className: 'collage-b', depth: 28 },
-  { project: find('nordvale-magnesium'), className: 'collage-c', depth: 10 },
-  { project: find('streetwear-drop'), className: 'collage-d', depth: 22 },
+  { project: find('vato-shop'), className: 'collage-a', depth: 14, rotate: -1.4, delay: 0.95 },
+  { project: find('namaste-cafe'), className: 'collage-b', depth: 16, rotate: 1.1, delay: 1.1 },
+  { project: find('nordvale-magnesium'), className: 'collage-c', depth: 10, rotate: -0.9, delay: 1.25 },
+  { project: find('streetwear-drop'), className: 'collage-d', depth: 12, rotate: 1.6, delay: 1.4 },
 ]
 
 function ParallaxImage({ item, mx, my }) {
   const x = useTransform(mx, (v) => v * item.depth)
   const y = useTransform(my, (v) => v * item.depth)
+  // Mouse-linked tilt, kept inside +/-2deg per the brief — this is meant
+  // to read as "photographs shifting slightly," never as an obvious 3D effect.
+  const rotateX = useTransform(my, (v) => v * -3)
+  const rotateY = useTransform(mx, (v) => v * 3)
 
   return (
     <motion.figure
       className={`collage-item ${item.className}`}
-      style={{ x, y, aspectRatio: item.project.ratio }}
-      initial={{ opacity: 0, y: 40, scale: 0.94 }}
+      style={{ x, y, rotateX, rotateY, rotateZ: item.rotate, aspectRatio: item.project.ratio }}
+      initial={{ opacity: 0, y: 52, scale: 0.9 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 1.1, delay: 1.05, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{
+        scale: 1.05,
+        z: 28,
+        transition: { type: 'spring', stiffness: 320, damping: 16, mass: 0.6 },
+      }}
+      transition={{
+        type: 'spring',
+        stiffness: 170,
+        damping: 15,
+        mass: 0.9,
+        delay: item.delay,
+      }}
     >
-      <img src={item.project.cover.src} alt="" />
+      <img src={item.project.cover.src} alt="" loading="eager" fetchPriority="high" />
     </motion.figure>
   )
 }
@@ -54,8 +74,11 @@ function ParallaxImage({ item, mx, my }) {
 export default function Hero() {
   const sectionRef = useRef(null)
   const isDesktop = useIsDesktop()
-  const mx = useSpring(useMotionValue(0), { damping: 40, stiffness: 120 })
-  const my = useSpring(useMotionValue(0), { damping: 40, stiffness: 120 })
+  const prefersReducedMotion = usePrefersReducedMotion()
+  // Livelier than a heavily-damped follow — a touch of natural
+  // overshoot when the mouse stops, instead of a flat, mechanical glide.
+  const mx = useSpring(useMotionValue(0), { damping: 18, stiffness: 160, mass: 0.5 })
+  const my = useSpring(useMotionValue(0), { damping: 18, stiffness: 160, mass: 0.5 })
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -65,7 +88,7 @@ export default function Hero() {
   const visualOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.4])
 
   function handleMouseMove(e) {
-    if (!isDesktop) return
+    if (!isDesktop || prefersReducedMotion) return
     const rect = sectionRef.current.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width - 0.5
     const py = (e.clientY - rect.top) / rect.height - 0.5
@@ -120,8 +143,9 @@ export default function Hero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            I create bold visual identities, advertising creatives and
-            AI-powered visuals that help businesses stand out.
+            I design brand identities and advertising campaigns, then push
+            them further with AI-assisted visuals — built for businesses
+            that want to stand out, not blend in.
           </motion.p>
 
           <motion.div
@@ -132,26 +156,25 @@ export default function Hero() {
           >
             <a
               href="#work"
-              className="btn btn-primary"
+              className="text-cta"
               data-cursor="button"
               onClick={(e) => {
                 e.preventDefault()
                 scrollToSection('#work')
               }}
             >
-              View Selected Work
-              <ArrowUpRight size={18} />
+              View Work <span>&rarr;</span>
             </a>
             <a
               href="#contact"
-              className="btn btn-ghost"
+              className="text-cta"
               data-cursor="button"
               onClick={(e) => {
                 e.preventDefault()
                 scrollToSection('#contact')
               }}
             >
-              Start a Project
+              Contact Me <span>&rarr;</span>
             </a>
           </motion.div>
         </div>

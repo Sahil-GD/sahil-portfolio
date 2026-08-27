@@ -1,29 +1,41 @@
 import { motion } from 'motion/react'
+import { ArrowUpRight } from 'lucide-react'
 import { projects } from '../data/projects'
 
 const headingLines = ['DESIGNED', 'TO GET', 'ATTENTION.']
 
 function WorkItem({ project, index, onOpen }) {
+  const align = index % 2 === 0 ? 'left' : 'right'
+
   return (
     <motion.button
       type="button"
-      className="work-item"
-      style={{ gridColumn: `span ${project.gridSpan}`, aspectRatio: project.ratio }}
+      className={`work-item align-${align}`}
+      style={{ gridColumn: `span ${project.gridSpan}` }}
       onClick={() => onOpen(project)}
       data-cursor="view"
-      initial={{ opacity: 0, y: 70 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.9, delay: (index % 2) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 60, scale: 0.98 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      <span className={`work-item-media${project.cover.fit === 'contain' ? ' is-contain' : ''}`}>
+      <span
+        className={`work-item-media${project.cover.fit === 'contain' ? ' is-contain' : ''}`}
+        style={{ aspectRatio: project.ratio }}
+      >
         <img src={project.cover.src} alt={project.name} loading="lazy" />
       </span>
-      <span className="work-item-info">
-        <span className="work-item-name">{project.name}</span>
-        <span className="work-item-category">{project.category}</span>
+
+      <span className="work-item-caption">
+        <span className="work-item-number">{project.number}</span>
+        <span className="work-item-text">
+          <span className="work-item-name">{project.name}</span>
+          <span className="work-item-category">{project.category}</span>
+        </span>
+        <span className="work-item-arrow">
+          <ArrowUpRight size={20} />
+        </span>
       </span>
-      <span className="work-item-index">{String(index + 1).padStart(2, '0')}</span>
     </motion.button>
   )
 }

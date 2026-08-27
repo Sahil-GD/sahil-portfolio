@@ -43,6 +43,16 @@ export default function About() {
         </motion.h2>
       </div>
 
+      <motion.p
+        className="about-role"
+        initial={{ opacity: 0, y: 12 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0 }}
+        transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+      >
+        Sahil Shrestha <span>— Graphic Designer &amp; AI Visual Creator</span>
+      </motion.p>
+
       <div className="about-copy">
         <motion.p
           initial={{ opacity: 0, y: 24 }}

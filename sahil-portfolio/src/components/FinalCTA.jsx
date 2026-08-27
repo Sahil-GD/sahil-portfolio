@@ -1,7 +1,15 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight, Globe, Mail, MessageCircle } from 'lucide-react'
+import { scrollToSection } from '../lib/lenis'
 
 const headingLines = ["LET'S MAKE IT", 'IMPOSSIBLE', 'TO IGNORE.']
+
+const FOOTER_LINKS = [
+  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Playground', href: '#playground' },
+  { label: 'Contact', href: '#contact' },
+]
 
 const CONTACTS = [
   {
@@ -98,8 +106,24 @@ export default function FinalCTA() {
       </div>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Sahil Shrestha</span>
-        <span>Graphic Designer &amp; AI Visual Creator</span>
+        <div className="footer-identity">
+          <span>© {new Date().getFullYear()} Sahil Shrestha</span>
+          <span>Graphic Designer &amp; AI Visual Creator</span>
+        </div>
+        <nav className="footer-nav" aria-label="Footer">
+          {FOOTER_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={(e) => {
+                e.preventDefault()
+                scrollToSection(link.href)
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       </footer>
     </section>
   )

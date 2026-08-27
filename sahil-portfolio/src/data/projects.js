@@ -1,13 +1,13 @@
-import vatoShopCover from '../assets/projects/vato-shop/Vato.png'
-import namastePoster from '../assets/projects/namaste-cafe/01-poster-bigbites.png'
-import namasteBanner from '../assets/projects/namaste-cafe/02-banner-wide.png'
-import namasteMenu from '../assets/projects/namaste-cafe/03-menu-spread.png'
-import nordvaleLifestyle from '../assets/projects/nordvale-magnesium/01-lifestyle-winddown.png'
-import nordvaleBenefits from '../assets/projects/nordvale-magnesium/02-benefits-infographic.png'
-import nordvaleFacts from '../assets/projects/nordvale-magnesium/03-supplement-facts.png'
-import nordvaleStudio from '../assets/projects/nordvale-magnesium/04-studio-shot.png'
-import streetwearArrival from '../assets/projects/streetwear-drop/01-new-arrival.png'
-import streetwearDetails from '../assets/projects/streetwear-drop/02-street-style-details.png'
+import vatoShopCover from '../assets/projects/vato-shop/Vato.webp'
+import namastePoster from '../assets/projects/namaste-cafe/01-poster-bigbites.webp'
+import namasteBanner from '../assets/projects/namaste-cafe/02-banner-wide.webp'
+import namasteMenu from '../assets/projects/namaste-cafe/03-menu-spread.webp'
+import nordvaleLifestyle from '../assets/projects/nordvale-magnesium/01-lifestyle-winddown.webp'
+import nordvaleBenefits from '../assets/projects/nordvale-magnesium/02-benefits-infographic.webp'
+import nordvaleFacts from '../assets/projects/nordvale-magnesium/03-supplement-facts.webp'
+import nordvaleStudio from '../assets/projects/nordvale-magnesium/04-studio-shot.webp'
+import streetwearArrival from '../assets/projects/streetwear-drop/01-new-arrival.webp'
+import streetwearDetails from '../assets/projects/streetwear-drop/02-street-style-details.webp'
 
 // Each image entry is { src, fit }.
 // fit: 'cover'   -> full-bleed ad compositions, crops to fill the frame
@@ -20,6 +20,7 @@ const img = (src, fit = 'cover') => ({ src, fit })
 export const projects = [
   {
     slug: 'vato-shop',
+    number: '01',
     name: 'Vato Shop',
     category: 'Fashion & Brand Identity',
     description:
@@ -31,6 +32,7 @@ export const projects = [
   },
   {
     slug: 'namaste-cafe',
+    number: '02',
     name: 'Namaste Cafe',
     category: 'Restaurant Branding & Advertising',
     description:
@@ -42,6 +44,7 @@ export const projects = [
   },
   {
     slug: 'streetwear-drop',
+    number: '03',
     name: 'Streetwear Drop Campaign',
     category: 'Fashion & Product Advertising',
     description:
@@ -53,6 +56,7 @@ export const projects = [
   },
   {
     slug: 'nordvale-magnesium',
+    number: '04',
     name: 'Nordvale Magnesium',
     category: 'Product Photography & E-commerce Design',
     description:

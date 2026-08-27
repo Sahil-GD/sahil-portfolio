@@ -44,6 +44,9 @@ button {
 
   --container: min(1400px, 92vw);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* A touch of overshoot for small, playful gestures (hero CTA arrow) —
+     kept out of the calmer premium --ease used everywhere else. */
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 body {
@@ -448,20 +451,62 @@ body {
 
 .hero-actions {
   display: flex;
-  gap: 1rem;
+  gap: 2.2rem;
   flex-wrap: wrap;
+}
+
+/* Editorial CTAs: typography with an underline draw, not a SaaS button. */
+.text-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding-bottom: 0.2rem;
+}
+
+.text-cta::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.32);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.text-cta:hover::after {
+  transform: scaleX(1);
+}
+
+.text-cta span {
+  color: var(--accent);
+  transition: transform 0.45s var(--ease-bounce);
+}
+
+.text-cta:hover span {
+  transform: translateX(6px);
 }
 
 .hero-visual {
   grid-column: 8 / 13;
   position: relative;
   height: clamp(420px, 48vw, 640px);
+  perspective: 1400px;
 }
 
 .collage-item {
   position: absolute;
   overflow: hidden;
   border-radius: 2px;
+  transform-style: preserve-3d;
 }
 
 .collage-item img {
@@ -478,30 +523,32 @@ body {
   z-index: 2;
 }
 
-/* Namaste Cafe — true portrait proportions, anchors the bottom-right
-   and overlaps the piece above so the two read as one composed
-   cluster instead of floating separately. */
+/* Namaste Cafe — true portrait proportions, anchors the bottom-right.
+   Frontmost piece; overlaps collage-c above it. */
 .collage-b {
   width: 44%;
   bottom: 0;
   right: 0;
+  z-index: 4;
+}
+
+/* Nordvale Magnesium — bridges the top pair and the bottom-right
+   piece: overlaps collage-a's bottom-right corner AND collage-b's
+   top edge, so there's no dead space between them (verified by
+   position, not guessed). */
+.collage-c {
+  width: 24%;
+  top: 39%;
+  left: 49%;
   z-index: 3;
 }
 
-/* Nordvale Magnesium — small accent tucked behind, filling the empty
-   top-right corner the main pair leaves open. */
-.collage-c {
-  width: 26%;
-  top: 6%;
-  right: 2%;
-  z-index: 1;
-}
-
-/* Streetwear Drop Campaign — small accent tucked behind, filling the
-   empty bottom-left corner. */
+/* Streetwear Drop Campaign — tucks into collage-a's bottom-left
+   corner with real overlap, reading as a photo peeking out from
+   underneath rather than a separate floating card. */
 .collage-d {
-  width: 22%;
-  bottom: 4%;
+  width: 20%;
+  top: 44%;
   left: -4%;
   z-index: 1;
 }
@@ -531,26 +578,51 @@ body {
   50% { transform: translateY(6px); }
 }
 
+/* ---------- Statement ---------- */
+.statement-section {
+  width: var(--container);
+  margin: 0 auto;
+  padding: clamp(4.5rem, 10vw, 8rem) 0;
+}
+
+.statement-mark {
+  display: block;
+  width: 44px;
+  height: 2px;
+  background: var(--accent);
+  margin-bottom: 1.6rem;
+}
+
+.statement-heading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 6.2vw, 5.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  max-width: 56rem;
+}
+
 /* ---------- Selected Work ---------- */
 .work-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   align-items: start;
-  gap: clamp(1rem, 2vw, 1.75rem);
+  column-gap: clamp(1rem, 2vw, 1.75rem);
+  row-gap: clamp(3rem, 6vw, 5rem);
 }
 
 .work-item {
-  position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  overflow: hidden;
-  border-radius: 2px;
   text-align: left;
 }
 
 .work-item-media {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
   background: var(--navy);
 }
 
@@ -558,12 +630,12 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.02);
-  transition: transform 1.1s var(--ease);
+  transform: scale(1.01);
+  transition: transform 0.7s var(--ease);
 }
 
 .work-item:hover .work-item-media img {
-  transform: scale(1.09);
+  transform: scale(1.025) translateY(-3px);
 }
 
 .work-item-media.is-contain {
@@ -582,70 +654,82 @@ body {
 }
 
 .work-item:hover .work-item-media.is-contain img {
-  transform: scale(1.04);
+  transform: scale(1.015);
 }
 
-.work-item-media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(11, 15, 20, 0.78), rgba(11, 15, 20, 0) 45%);
-  opacity: 0;
-  transition: opacity 0.5s var(--ease);
-}
-
-.work-item:hover .work-item-media::after {
-  opacity: 1;
-}
-
-.work-item-info {
-  position: absolute;
-  left: 1.6rem;
-  right: 1.6rem;
-  bottom: 1.5rem;
+/* Caption sits below the image, in flow — always legible, editorial
+   caption style rather than a hover-only overlay. Alignment alternates
+   per project so the four don't read as identical repeated units. */
+.work-item-caption {
   display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  color: var(--bg);
-  transform: translateY(14px);
-  opacity: 0;
-  transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+  align-items: baseline;
+  gap: 1.2rem;
+  margin-top: 1.5rem;
 }
 
-.work-item:hover .work-item-info {
-  transform: translateY(0);
-  opacity: 1;
+.work-item.align-right .work-item-caption {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.work-item-number {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 3.6vw, 3.2rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(17, 17, 17, 0.28);
+  transition: transform 0.4s var(--ease), -webkit-text-stroke-color 0.4s var(--ease);
+}
+
+.work-item:hover .work-item-number {
+  transform: translateX(4px);
+  -webkit-text-stroke-color: var(--accent);
+}
+
+.work-item.align-right:hover .work-item-number {
+  transform: translateX(-4px);
+}
+
+.work-item-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  transition: transform 0.4s var(--ease);
+}
+
+.work-item:hover .work-item-text {
+  transform: translateX(4px);
+}
+
+.work-item.align-right:hover .work-item-text {
+  transform: translateX(-4px);
 }
 
 .work-item-name {
   font-family: var(--font-display);
-  font-size: clamp(1.1rem, 1.8vw, 1.5rem);
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -0.01em;
 }
 
 .work-item-category {
-  font-size: 0.8rem;
-  opacity: 0.75;
+  font-size: 0.82rem;
+  color: rgba(17, 17, 17, 0.55);
 }
 
-.work-item-index {
-  position: absolute;
-  top: 1.4rem;
-  right: 1.6rem;
-  font-family: var(--font-display);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--bg);
-  opacity: 0;
-  transform: translateY(-8px);
-  transition: transform 0.5s var(--ease), opacity 0.5s var(--ease);
+.work-item-arrow {
+  display: flex;
+  align-self: flex-start;
+  color: rgba(17, 17, 17, 0.3);
+  transition: transform 0.4s var(--ease), color 0.4s var(--ease);
 }
 
-.work-item:hover .work-item-index {
-  opacity: 0.85;
-  transform: translateY(0);
+.work-item:hover .work-item-arrow {
+  color: var(--accent);
+  transform: rotate(45deg);
 }
 
 /* ---------- Project overlay ---------- */
@@ -851,6 +935,20 @@ body {
   text-transform: uppercase;
 }
 
+.about-role {
+  margin-top: 1.4rem;
+  padding-left: calc(25% + 1.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.about-role span {
+  color: rgba(17, 17, 17, 0.55);
+  font-weight: 400;
+}
+
 .about-copy {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -865,67 +963,108 @@ body {
   color: rgba(17, 17, 17, 0.75);
 }
 
-/* ---------- Services ---------- */
-.services-list {
+/* ---------- Playground ---------- */
+.playground-note {
+  max-width: 32rem;
+  margin-top: 1.6rem;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: rgba(17, 17, 17, 0.68);
+}
+
+.playground-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.9rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--line);
 }
 
-.service-row {
-  display: grid;
-  grid-template-columns: 4rem 1fr 2rem;
-  align-items: center;
-  gap: 1.5rem;
-  padding: clamp(1.4rem, 3vw, 2.4rem) 0;
-  border-bottom: 1px solid var(--line);
-  transition: padding-left 0.45s var(--ease), background 0.45s var(--ease);
-}
-
-.service-row:hover {
-  padding-left: 1.2rem;
-  background: rgba(201, 134, 42, 0.06);
-}
-
-.service-number {
+.playground-tags li {
+  position: relative;
   font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--navy);
-  opacity: 0.5;
-  transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+  font-size: clamp(1.1rem, 2.4vw, 1.7rem);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  color: rgba(17, 17, 17, 0.32);
+  padding-right: 0.9rem;
+  transition: color 0.4s var(--ease), transform 0.4s var(--ease-bounce);
 }
 
-.service-row:hover .service-number {
-  transform: translateX(6px);
-  opacity: 1;
+.playground-tags li:hover {
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.playground-tags li:not(:last-child)::after {
+  content: '·';
+  position: absolute;
+  right: -0.15rem;
   color: var(--accent);
+  opacity: 0.6;
+  transition: opacity 0.4s var(--ease);
 }
 
-.service-title {
+.playground-tags li:hover:not(:last-child)::after {
+  opacity: 1;
+}
+
+/* ---------- Capabilities ---------- */
+.capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.capability-label {
+  display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  font-size: clamp(1.3rem, 2.2vw, 1.8rem);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -0.01em;
-  transition: transform 0.45s var(--ease);
+  margin-bottom: 1.4rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.service-row:hover .service-title {
-  transform: translateX(10px);
-}
-
-.service-arrow {
+.capability-group ul {
   display: flex;
-  justify-content: flex-end;
-  color: var(--ink);
-  opacity: 0.35;
-  transform: rotate(0deg);
-  transition: transform 0.45s var(--ease), opacity 0.45s var(--ease);
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.service-row:hover .service-arrow {
-  opacity: 1;
-  color: var(--accent);
-  transform: rotate(45deg);
+.capability-group li {
+  position: relative;
+  display: inline-block;
+  width: fit-content;
+  font-size: 1.02rem;
+  color: rgba(17, 17, 17, 0.68);
+}
+
+.capability-group li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s var(--ease);
+}
+
+.capability-group li:hover::after {
+  transform: scaleX(1);
+}
+
+.capability-group li:hover {
+  color: var(--ink);
 }
 
 /* ---------- Process ---------- */
@@ -1056,13 +1195,36 @@ body {
 .footer {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 1rem;
   flex-wrap: wrap;
   margin-top: clamp(3rem, 8vw, 6rem);
   padding-top: 1.6rem;
   border-top: 1px solid rgba(244, 241, 234, 0.16);
   font-size: 0.78rem;
+}
+
+.footer-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
   opacity: 0.55;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  opacity: 0.55;
+  transition: opacity 0.3s ease;
+}
+
+.footer-nav a:hover {
+  opacity: 1;
+  color: var(--accent);
 }
 
 /* ---------- Responsive ---------- */
@@ -1143,8 +1305,13 @@ body {
     grid-column: span 12;
   }
 
-  .service-row {
-    grid-template-columns: 3rem 1fr 1.6rem;
+  .about-role {
+    padding-left: 0;
+  }
+
+  .capabilities-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
   }
 
   .cta-section {

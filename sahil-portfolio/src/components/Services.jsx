@@ -1,18 +1,23 @@
 import { motion } from 'motion/react'
-import { ArrowUpRight } from 'lucide-react'
 
-const SERVICES = [
-  { n: '01', title: 'Social Media Design' },
-  { n: '02', title: 'Advertising Creatives' },
-  { n: '03', title: 'Brand Identity' },
-  { n: '04', title: 'Product Promotion' },
-  { n: '05', title: 'AI Visual Creation' },
-  { n: '06', title: 'Marketing Design' },
+const GROUPS = [
+  {
+    label: 'Brand Identity',
+    items: ['Art direction', 'Visual systems', 'Campaign design'],
+  },
+  {
+    label: 'Digital',
+    items: ['Web design', 'Creative direction', 'UI & visual systems'],
+  },
+  {
+    label: 'AI + Visual',
+    items: ['AI-assisted art direction', 'Image generation', 'Creative experimentation'],
+  },
 ]
 
 export default function Services() {
   return (
-    <section id="services" className="section services-section">
+    <section id="services" className="section capabilities-section">
       <div className="section-head">
         <motion.p
           className="eyebrow"
@@ -23,25 +28,25 @@ export default function Services() {
         >
           What I Do
         </motion.p>
-        <h2 className="section-heading small">Services</h2>
+        <h2 className="section-heading small">Capabilities</h2>
       </div>
 
-      <div className="services-list">
-        {SERVICES.map((service, i) => (
+      <div className="capabilities-grid">
+        {GROUPS.map((group, i) => (
           <motion.div
-            className="service-row"
-            key={service.n}
-            data-cursor="button"
+            className="capability-group"
+            key={group.label}
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0 }}
-            transition={{ duration: 0.6, delay: i * 0.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
           >
-            <span className="service-number">{service.n}</span>
-            <span className="service-title">{service.title}</span>
-            <span className="service-arrow">
-              <ArrowUpRight size={26} />
-            </span>
+            <span className="capability-label">{group.label}</span>
+            <ul>
+              {group.items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

@@ -2,10 +2,26 @@ import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 
 const STEPS = [
-  { n: '01', title: 'Discover', text: 'Understanding the business and its audience.' },
-  { n: '02', title: 'Concept', text: 'Exploring creative ideas and visual direction.' },
-  { n: '03', title: 'Design', text: 'Creating strong, polished visual compositions.' },
-  { n: '04', title: 'Deliver', text: 'Refining and delivering the final work.' },
+  {
+    n: '01',
+    title: 'Discover',
+    text: 'Understand the problem, the audience, and the visual opportunity.',
+  },
+  {
+    n: '02',
+    title: 'Define',
+    text: 'Develop the concept, the visual direction, and the design language.',
+  },
+  {
+    n: '03',
+    title: 'Create',
+    text: 'Build the identity, the campaign, the imagery, and the visual system.',
+  },
+  {
+    n: '04',
+    title: 'Refine',
+    text: 'Test, edit, simplify, and prepare the final work.',
+  },
 ]
 
 const headingLines = ['FROM IDEA', 'TO IMPACT.']

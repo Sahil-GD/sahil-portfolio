@@ -6,7 +6,7 @@ import { scrollToSection } from '../lib/lenis'
 const LINKS = [
   { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
-  { label: 'Services', href: '#services' },
+  { label: 'Playground', href: '#playground' },
   { label: 'Contact', href: '#contact' },
 ]
 
