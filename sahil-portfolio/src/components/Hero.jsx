@@ -21,19 +21,16 @@ const lineVariants = {
   }),
 }
 
-// Curated for maximum first-impression impact: 4 different industries,
-// strongest color/typography/composition. Deliberately excludes
-// Dulal Construction (flat logo mark, low collage energy) and
-// Q&U Furniture (industry overlap with Himalayan Interior).
-// Each slot's aspect-ratio matches its image's true proportions exactly,
-// so the collage layers real work with zero forced cropping.
+// Curated from what's currently real (portfolio is mid-rebuild — see
+// projects.js). Each slot's aspect-ratio matches its image's true
+// proportions exactly, so the collage layers real work with zero
+// forced cropping. Nordvale Magnesium and Streetwear Drop Campaign
+// will join this composition once their files land.
 const find = (slug) => projects.find((p) => p.slug === slug)
 
 const collage = [
-  { project: find('himalayan-interior'), className: 'collage-a', depth: 16 },
-  { project: find('vato-shop'), className: 'collage-b', depth: 30 },
-  { project: find('namaste-cafe'), className: 'collage-d', depth: 22 },
-  { project: find('hello-mobile'), className: 'collage-c', depth: 12 },
+  { project: find('vato-shop'), className: 'collage-a', depth: 16 },
+  { project: find('namaste-cafe'), className: 'collage-b', depth: 28 },
 ]
 
 function ParallaxImage({ item, mx, my }) {

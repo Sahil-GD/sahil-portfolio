@@ -470,39 +470,23 @@ body {
   object-fit: cover;
 }
 
-/* Himalayan Interior — the strongest single piece leads the composition
-   as a full-width banner, shown at its true 2.4:1 proportions. */
+/* Vato Shop — true 1:1 identity board, leads the composition. */
 .collage-a {
-  width: 100%;
+  width: 66%;
   top: 0;
   left: 0;
   z-index: 2;
 }
 
-/* Vato Shop — true 1:1 identity board. Overlaps the banner above
-   instead of floating in its own gap, so the two read as one
-   composed cluster rather than separate cards. */
+/* Namaste Cafe — true portrait proportions, anchors the bottom-right
+   and overlaps the piece above so the two read as one composed
+   cluster instead of floating separately. More pieces join this
+   composition as the rebuild continues. */
 .collage-b {
   width: 44%;
-  top: 26%;
-  left: 0;
-  z-index: 3;
-}
-
-/* Namaste Cafe — true portrait proportions, anchors the bottom-right. */
-.collage-d {
-  width: 38%;
-  bottom: -6%;
+  bottom: 0;
   right: 0;
   z-index: 3;
-}
-
-/* Hello Mobile — small accent card layered behind for depth. */
-.collage-c {
-  width: 24%;
-  top: 36%;
-  left: -5%;
-  z-index: 1;
 }
 
 .scroll-cue {
