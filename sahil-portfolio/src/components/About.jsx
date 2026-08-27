@@ -5,16 +5,16 @@ const headingLines = ["I DON'T JUST", 'MAKE GRAPHICS.']
 export default function About() {
   return (
     <section id="about" className="section about-section">
-      <div className="about-grid">
+      <div className="about-intro">
         <motion.div
-          className="about-label"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          className="about-mark"
+          initial={{ opacity: 0, x: -16 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         >
-          <span>01</span>
-          <span>About</span>
+          <span className="about-numeral">01</span>
+          <span className="about-numeral-label">About</span>
         </motion.div>
 
         <motion.h2
@@ -41,29 +41,29 @@ export default function About() {
             </span>
           ))}
         </motion.h2>
+      </div>
 
-        <div className="about-copy">
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          >
-            I create visual experiences designed to make businesses look
-            professional, attract attention and communicate their message
-            clearly.
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0 }}
-            transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-          >
-            As a Graphic Designer &amp; AI Visual Creator, I combine design,
-            creative direction and modern AI tools to explore bold visual
-            ideas and turn them into high-impact marketing content.
-          </motion.p>
-        </div>
+      <div className="about-copy">
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
+          I create visual experiences designed to make businesses look
+          professional, attract attention and communicate their message
+          clearly.
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0 }}
+          transition={{ duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+        >
+          As a Graphic Designer &amp; AI Visual Creator, I combine design,
+          creative direction and modern AI tools to explore bold visual
+          ideas and turn them into high-impact marketing content.
+        </motion.p>
       </div>
     </section>
   )

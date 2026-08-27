@@ -120,6 +120,7 @@ body {
 
 /* ---------- Buttons ---------- */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
@@ -129,8 +130,43 @@ body {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   padding: 1.05rem 1.7rem;
-  border-radius: 999px;
-  transition: transform 0.45s var(--ease), background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+  border-radius: 2px;
+  transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Viewfinder-style hover: corner brackets snap in, echoing the
+   nav underline's "draw-in" motif instead of a generic lift. */
+.btn::before,
+.btn::after {
+  content: '';
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.btn::before {
+  top: -6px;
+  left: -6px;
+  border-top: 1.5px solid var(--accent);
+  border-left: 1.5px solid var(--accent);
+  transform: translate(5px, 5px);
+}
+
+.btn::after {
+  bottom: -6px;
+  right: -6px;
+  border-bottom: 1.5px solid var(--accent);
+  border-right: 1.5px solid var(--accent);
+  transform: translate(-5px, -5px);
+}
+
+.btn:hover::before,
+.btn:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
 }
 
 .btn-primary {
@@ -142,7 +178,6 @@ body {
 .btn-primary:hover {
   background: var(--accent);
   border-color: var(--accent);
-  transform: translateY(-3px);
 }
 
 .btn-primary svg {
@@ -162,7 +197,6 @@ body {
   border-color: var(--ink);
   background: var(--ink);
   color: var(--bg);
-  transform: translateY(-3px);
 }
 
 .btn-large {
@@ -283,14 +317,48 @@ body {
 }
 
 .nav-cta {
+  position: relative;
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border: 1px solid var(--line-strong);
   padding: 0.65rem 1.3rem;
-  border-radius: 999px;
+  border-radius: 2px;
   transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+}
+
+.nav-cta::before,
+.nav-cta::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+  pointer-events: none;
+}
+
+.nav-cta::before {
+  top: -5px;
+  left: -5px;
+  border-top: 1.5px solid var(--accent);
+  border-left: 1.5px solid var(--accent);
+  transform: translate(4px, 4px);
+}
+
+.nav-cta::after {
+  bottom: -5px;
+  right: -5px;
+  border-bottom: 1.5px solid var(--accent);
+  border-right: 1.5px solid var(--accent);
+  transform: translate(-4px, -4px);
+}
+
+.nav-cta:hover::before,
+.nav-cta:hover::after {
+  opacity: 1;
+  transform: translate(0, 0);
 }
 
 .nav-cta:hover {
@@ -379,7 +447,7 @@ body {
 .collage-item {
   position: absolute;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 2px;
   box-shadow: 0 30px 60px -20px rgba(17, 17, 17, 0.35);
 }
 
@@ -460,7 +528,7 @@ body {
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 2px;
   text-align: left;
 }
 
@@ -645,7 +713,7 @@ body {
   width: auto;
   height: auto;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 2px;
   box-shadow: 0 40px 80px -30px rgba(17, 17, 17, 0.28);
 }
 
@@ -712,17 +780,35 @@ body {
 }
 
 /* ---------- About ---------- */
-.about-grid {
+/* About breaks from the eyebrow-then-heading rhythm used elsewhere:
+   a large quiet numeral anchors the heading as one composed unit,
+   then copy runs as full-width twin columns instead of a narrow
+   offset block. Same type, grid and color tokens as every other
+   section — just a different arrangement. */
+.about-intro {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
+  align-items: end;
   gap: 1.5rem;
 }
 
-.about-label {
-  grid-column: 1 / 3;
+.about-mark {
+  grid-column: 1 / 4;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.4rem;
+}
+
+.about-numeral {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  line-height: 0.9;
+  color: var(--ink);
+  opacity: 0.12;
+}
+
+.about-numeral-label {
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -732,7 +818,7 @@ body {
 }
 
 .about-heading {
-  grid-column: 3 / 9;
+  grid-column: 4 / 13;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: clamp(2.4rem, 5.4vw, 4.6rem);
@@ -742,14 +828,14 @@ body {
 }
 
 .about-copy {
-  grid-column: 9 / 13;
-  margin-top: clamp(1rem, 5vw, 6rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
 }
 
 .about-copy p {
+  grid-column: span 6;
   font-size: 1rem;
   line-height: 1.6;
   color: rgba(17, 17, 17, 0.75);
@@ -966,12 +1052,7 @@ body {
   }
 
   .about-heading {
-    grid-column: 3 / 13;
-  }
-
-  .about-copy {
-    grid-column: 3 / 13;
-    margin-top: 2rem;
+    grid-column: 4 / 13;
   }
 }
 
@@ -1018,10 +1099,15 @@ body {
     max-height: 56vh;
   }
 
-  .about-label {
+  .about-mark {
     grid-column: 1 / 13;
     flex-direction: row;
-    gap: 0.6rem;
+    align-items: baseline;
+    gap: 0.8rem;
+  }
+
+  .about-numeral {
+    font-size: 3rem;
   }
 
   .about-heading {
@@ -1029,8 +1115,8 @@ body {
     margin-top: 0.8rem;
   }
 
-  .about-copy {
-    grid-column: 1 / 13;
+  .about-copy p {
+    grid-column: span 12;
   }
 
   .service-row {
