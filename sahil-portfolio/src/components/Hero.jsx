@@ -35,8 +35,7 @@ const find = (slug) => projects.find((p) => p.slug === slug)
 const collage = [
   { project: find('vato-shop'), className: 'collage-a', depth: 14, rotate: -1.4, delay: 0.95 },
   { project: find('namaste-cafe'), className: 'collage-b', depth: 16, rotate: 1.1, delay: 1.1 },
-  { project: find('nordvale-magnesium'), className: 'collage-c', depth: 10, rotate: -0.9, delay: 1.25 },
-  { project: find('streetwear-drop'), className: 'collage-d', depth: 12, rotate: 1.6, delay: 1.4 },
+  { project: find('nordvale-magnesium'), className: 'collage-c', depth: 12, rotate: -1.2, delay: 1.25 },
 ]
 
 function ParallaxImage({ item, mx, my }) {

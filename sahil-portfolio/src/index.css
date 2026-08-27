@@ -515,42 +515,39 @@ body {
   object-fit: cover;
 }
 
-/* Vato Shop — true 1:1 identity board, leads the composition. */
+/* Three images, not four — the previous four-piece version either
+   left gaps or buried the small pieces under the large ones with too
+   much overlap. Three, generously sized, is easier to keep both
+   connected AND individually legible. */
+
+/* Vato Shop — true 1:1 identity board, leads the composition. Base
+   layer; collage-c sits on top of its bottom-right corner. */
 .collage-a {
   width: 66%;
   top: 0;
   left: 0;
-  z-index: 2;
+  z-index: 1;
 }
 
 /* Namaste Cafe — true portrait proportions, anchors the bottom-right.
-   Frontmost piece; overlaps collage-c above it. */
+   Base layer; collage-c sits on top of its top-left corner. */
 .collage-b {
   width: 44%;
   bottom: 0;
   right: 0;
-  z-index: 4;
+  z-index: 2;
 }
 
-/* Nordvale Magnesium — bridges the top pair and the bottom-right
-   piece: overlaps collage-a's bottom-right corner AND collage-b's
-   top edge, so there's no dead space between them (verified by
-   position, not guessed). */
+/* Nordvale Magnesium — the frontmost piece, sized large enough to
+   read clearly on its own. Positioned at the seam between a and b so
+   it bridges them, but because it's on top (not underneath), it
+   stays fully visible instead of being buried like the old collage-c
+   was. */
 .collage-c {
-  width: 24%;
-  top: 39%;
-  left: 49%;
+  width: 34%;
+  top: 38%;
+  left: 42%;
   z-index: 3;
-}
-
-/* Streetwear Drop Campaign — tucks into collage-a's bottom-left
-   corner with real overlap, reading as a photo peeking out from
-   underneath rather than a separate floating card. */
-.collage-d {
-  width: 20%;
-  top: 44%;
-  left: -4%;
-  z-index: 1;
 }
 
 .scroll-cue {
